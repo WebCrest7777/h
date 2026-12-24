@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cure — Modern Pharmacy &amp; Wellness</title>
+  <!-- Load Inter variable font (400–800) with clean system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & RESET
+       ============================================================ */
+    :root {
+      --bg-initial: #ffffff;
+      --paper: #f2f2f1;
+      --ink: #1d1d1d;
+      --ink-secondary: #3a3a3a;
+      --rule: #a9a9a6;
+      --btn-bg: #1b1b1b;
+      --btn-ink: #ffffff;
+      --hairline: #b9b9b9;
+      --pill-fill: #d8d3cf;
+
+      /* Single fluid type unit driving the entire desktop hero */
+      --fs: min(19.6vh, 13.2vw);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: var(--bg-initial);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       BACKGROUND PAPER LAYER & FLOWING WHITE S-CURVE LINES
+       ============================================================ */
+    .paper-layer {
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .paper-layer svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ============================================================
+       ONE-SCREEN STAGE
+       ============================================================ */
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      min-height: 540px;
+      font-size: var(--fs);
+      display: block;
+    }
+
+    .hero-sticky-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      will-change: opacity, transform;
+    }
+
+    /* ============================================================
+       BELOW-THE-FOLD PHARMACY SECTIONS
+       ============================================================ */
+    .site-sections {
+      position: relative;
+      z-index: 5;
+      background: var(--paper);
+      color: var(--ink);
+      border-top: 1px solid rgba(29, 29, 29, 0.08);
+      padding: 88px 6vw 64px;
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-block {
+      margin-bottom: 88px;
+    }
+
+    .section-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #164e5a;
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .inline-catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .inline-med-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .inline-med-card {
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 29, 0.07);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .inline-med-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(10, 38, 46, 0.08);
+    }
+
+    .inline-med-cat {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #164e5a;
+      margin-bottom: 6px;
+    }
+
+    .inline-med-name {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .inline-med-formula {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .inline-med-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(29, 29, 29, 0.06);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 29, 0.07);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .feature-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #164e5a;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .feature-title {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .consult-card {
+      background: #0e2e36;
+      color: #ffffff;
+      border-radius: 24px;
+      padding: clamp(26px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(10, 38, 46, 0.16);
+    }
+
+    .consult-card .section-eyebrow {
+      color: #7be0e8;
+    }
+
+    .consult-card .section-heading {
+      color: #ffffff;
+    }
+
+    .consult-card .section-sub {
+      color: rgba(235, 252, 252, 0.78);
+      margin-bottom: 0;
+    }
+
+    .consult-card .panel-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .consult-card .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .consult-card .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .consult-card .form-field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(235, 252, 252, 0.9);
+    }
+
+    .consult-card .form-field input,
+    .consult-card .form-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .consult-card .form-field select option {
+      color: #1d1d1d;
+      background: #ffffff;
+    }
+
+    .consult-card .form-field input::placeholder {
+      color: rgba(235, 252, 252, 0.55);
+    }
+
+    .consult-card .form-field input:focus,
+    .consult-card .form-field select:focus {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #7be0e8;
+    }
+
+    .consult-card .panel-action {
+      background: #7be0e8;
+      color: #0a262e;
+      font-weight: 650;
+      box-shadow:
+        0 0 18px rgba(123, 224, 232, 0.45),
+        0 0 38px rgba(123, 224, 232, 0.24);
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .consult-card .panel-action:hover {
+      background: #9cf6f0;
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 24px rgba(156, 246, 240, 0.65),
+        0 0 50px rgba(123, 224, 232, 0.36);
+    }
+    @media (max-width: 780px) {
+      .consult-card .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       TOP NAVIGATION
+       ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--fs);
+      padding: 0.14em 0.27em 0;
+      transform: translateY(-140%);
+      transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+      will-change: transform;
+    }
+
+    .nav.is-hidden {
+      transform: translateY(-140%);
+      pointer-events: none;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.22em;
+      font-size: max(12px, 0.072em);
+      font-weight: 450;
+      letter-spacing: -0.01em;
+    }
+
+    .nav a {
+      position: relative;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 0.25em 0.1em;
+      transition: color 0.18s ease;
+    }
+
+    .nav a:hover,
+    .nav a.is-active {
+      color: var(--ink);
+    }
+
+    .nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       HERO WORD & STADIUM PILL
+       ============================================================ */
+    .hero {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.026em;
+      white-space: nowrap;
+      will-change: gap;
+    }
+
+    .word-part {
+      font-weight: 800;
+      font-size: 1em;
+      letter-spacing: -0.045em;
+      line-height: 0.8;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .pill {
+      position: relative;
+      height: 1.81em;
+      width: 0.012em;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: var(--pill-fill);
+      clip-path: inset(50% 0);
+      flex-shrink: 0;
+      box-shadow:
+        0 0 0 1.5px rgba(156, 246, 240, 0.42),
+        0 0 34px rgba(123, 224, 232, 0.56),
+        0 0 82px rgba(22, 178, 196, 0.38),
+        inset 0 0 26px rgba(156, 246, 240, 0.28);
+      animation: pillGlowPulse 3.8s ease-in-out infinite alternate;
+      will-change: width, height, clip-path, box-shadow;
+    }
+
+    @keyframes pillGlowPulse {
+      0% {
+        box-shadow:
+          0 0 0 1px rgba(156, 246, 240, 0.32),
+          0 0 28px rgba(123, 224, 232, 0.42),
+          0 0 68px rgba(22, 178, 196, 0.28),
+          inset 0 0 20px rgba(156, 246, 240, 0.20);
+      }
+      100% {
+        box-shadow:
+          0 0 0 2px rgba(156, 246, 240, 0.62),
+          0 0 46px rgba(123, 224, 232, 0.72),
+          0 0 105px rgba(22, 178, 196, 0.48),
+          inset 0 0 32px rgba(156, 246, 240, 0.36);
+      }
+    }
+
+    .pill-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4.2em;
+      min-width: 4.2em;
+      height: 100%;
+      transform: translate(-50%, -50%);
+      display: block;
+      pointer-events: none;
+    }
+
+    .pill-hairline {
+      position: absolute;
+      inset: 0;
+      background: var(--hairline);
+      opacity: 1;
+      pointer-events: none;
+      z-index: 2;
+      will-change: opacity;
+    }
+
+    .pill-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.145em;
+      height: 0.145em;
+      color: rgba(255, 255, 255, 0.92);
+      z-index: 3;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      will-change: opacity;
+    }
+
+    .pill-icon--left {
+      left: 0.17em;
+      pointer-events: none;
+    }
+
+    .pill-icon--right {
+      right: 0.17em;
+      cursor: pointer;
+    }
+
+    .pill-icon--right .mute-slash {
+      opacity: 0;
+    }
+
+    .pill-icon--right.is-muted .sound-waves {
+      opacity: 0;
+    }
+
+    .pill-icon--right.is-muted .mute-slash {
+      opacity: 1;
+    }
+
+    .pill-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 6px rgba(156, 246, 240, 0.6));
+    }
+
+    /* ============================================================
+       HERO FOOTER BAR & CTA BUTTON
+       ============================================================ */
+    .footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.18em;
+      padding: 0 0.27em 0.18em;
+      transform: translateY(160%);
+      will-change: transform;
+    }
+
+    .footer-copy {
+      max-width: 28em;
+      font-size: max(11px, 0.062em);
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .footer-rule-wrap {
+      flex: 1;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .footer-rule {
+      width: 100%;
+      height: 100%;
+      background: var(--rule);
+      transform-origin: center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .cta-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 9999px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-family: inherit;
+      font-size: max(12px, 0.066em);
+      font-weight: 550;
+      padding: 0.85em 1.7em;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(22, 78, 90, 0.22);
+    }
+
+    /* ============================================================
+       FILTER PILLS, CART BADGE & PANEL ACTION BUTTONS
+       ============================================================ */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1px solid rgba(29, 29, 29, 0.14);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .filter-pill.is-active,
+    .filter-pill:hover {
+      background: #0e2e36;
+      color: #ffffff;
+      border-color: #0e2e36;
+    }
+
+    .cart-badge {
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #0e2e36;
+      color: #ffffff;
+    }
+
+    .med-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .add-cart-btn {
+      border: none;
+      border-radius: 9999px;
+      background: #1b1b1b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+
+    .add-cart-btn.is-added {
+      background: #164e5a;
+    }
+
+    .panel-action {
+      width: 100%;
+      border: none;
+      border-radius: 9999px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .panel-action--secondary {
+      background: #f2f2f1;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 12.5px;
+      color: #b42318;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .confirmation-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(123, 224, 232, 0.14);
+      border: 1px solid rgba(123, 224, 232, 0.35);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .social-handle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f5f5f4;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      border: none;
+      border-radius: 9999px;
+      background: #1b1b1b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       MODAL BACKDROP & PANEL CARD
+       ============================================================ */
+    .panel-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 26, 30, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .panel-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .panel-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(10, 38, 46, 0.24);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-backdrop.is-open .panel-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .panel-card--compact {
+      max-width: 400px;
+    }
+
+    .panel-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid rgba(29, 29, 29, 0.12);
+      background: #f5f5f4;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .panel-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #164e5a;
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .panel-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .panel-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .panel-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f5f5f4;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .panel-list li span {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .panel-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(29, 29, 29, 0.14);
+      background: #fafafa;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    /* ============================================================
+       REGULATORY COMPLIANCE & FOOTER STYLES
+       ============================================================ */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .compliance-card {
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 29, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .compliance-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .compliance-meta {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .compliance-meta li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--ink-secondary);
+      border-bottom: 1px dashed rgba(29, 29, 29, 0.08);
+      padding-bottom: 6px;
+    }
+
+    .compliance-meta li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .compliance-meta strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .pharmacist-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pharmacist-photo {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(29, 29, 29, 0.1);
+      flex-shrink: 0;
+    }
+
+    .counter-qr-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qr-svg {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #f5f5f4;
+      padding: 4px;
+    }
+
+    .stock-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #e6f4f6;
+      color: #0e3f49;
+    }
+
+    .stock-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid rgba(29, 29, 29, 0.08);
+      border-radius: 18px;
+    }
+
+    .stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+
+    .stock-table th,
+    .stock-table td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(29, 29, 29, 0.06);
+    }
+
+    .stock-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #164e5a;
+      background: #f8fbfb;
+    }
+
+    .stock-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(29, 29, 29, 0.1);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .site-footer-brand {
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .site-footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-footer-links a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .consult-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Desktop keeps rule + button aligned on the same horizontal baseline */
+    @media (min-width: 721px) {
+      .footer-bottom-row {
+        display: contents;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Paper background with 15 sweeping white S-curve lines -->
+  <div class="paper-layer" id="paperLayer" aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 960"
+      preserveAspectRatio="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M-80 940 C 260 820, 480 420, 920 260 C 1180 165, 1340 80, 1520 -40" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-opacity="0.72" />
+      <path d="M-120 880 C 190 740, 390 520, 760 390 C 1080 278, 1290 120, 1540 10" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.60" />
+      <path d="M-60 990 C 340 860, 560 610, 980 440 C 1220 340, 1380 210, 1520 90" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-opacity="0.80" />
+      <path d="M40 1020 C 380 780, 620 460, 1020 310 C 1260 220, 1390 140, 1540 -20" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.65" />
+      <path d="M-140 760 C 180 620, 420 340, 820 210 C 1120 112, 1320 40, 1520 -60" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-opacity="0.75" />
+      <path d="M-40 690 C 240 540, 510 380, 890 220 C 1150 110, 1360 20, 1540 -80" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-opacity="0.58" />
+      <path d="M180 1040 C 480 860, 720 620, 1080 480 C 1280 400, 1410 290, 1540 190" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-opacity="0.68" />
+      <path d="M-100 600 C 160 470, 380 280, 740 140 C 990 44, 1210 -10, 1480 -70" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.78" />
+      <path d="M320 1050 C 620 890, 860 640, 1180 510 C 1340 445, 1430 360, 1560 260" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.62" />
+      <path d="M-90 830 C 290 670, 580 500, 960 350 C 1210 250, 1380 160, 1550 40" fill="none" stroke="#ffffff" stroke-width="3.9" stroke-opacity="0.84" />
+      <path d="M90 980 C 410 810, 680 560, 1060 400 C 1290 304, 1410 200, 1560 110" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.55" />
+      <path d="M-150 510 C 140 390, 340 210, 660 90 C 910 -4, 1130 -30, 1380 -90" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.66" />
+      <path d="M460 1040 C 740 890, 960 720, 1260 580 C 1380 524, 1460 450, 1560 370" fill="none" stroke="#ffffff" stroke-width="2.7" stroke-opacity="0.74" />
+      <path d="M-20 730 C 310 590, 610 390, 980 250 C 1210 164, 1370 70, 1540 -30" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-opacity="0.64" />
+      <path d="M240 1010 C 540 830, 810 590, 1140 430 C 1330 338, 1430 250, 1560 150" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-opacity="0.79" />
+    </svg>
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="nav" id="nav" aria-label="Primary">
+    <div class="nav-group nav-group--left" role="tablist" aria-label="Main sections">
+      <a href="#home" data-nav="home" role="tab" aria-selected="true" aria-expanded="false" class="is-active" aria-current="page">Home</a>
+      <a href="#medicines" data-nav="medicines" role="tab" aria-selected="false" aria-expanded="false">Medicines</a>
+      <a href="#consult" data-nav="consult" role="tab" aria-selected="false" aria-expanded="false">Consult</a>
+      <a href="#contact" data-nav="contact" role="tab" aria-selected="false" aria-expanded="false">Contact Us</a>
+    </div>
+    <div class="nav-group nav-group--right">
+      <a href="#instagram" data-social="Instagram" aria-haspopup="dialog" aria-expanded="false">Instagram</a>
+      <a href="#facebook" data-social="Facebook" aria-haspopup="dialog" aria-expanded="false">Facebook</a>
+    </div>
+  </nav>
+
+  <!-- Interactive Navigation Panel Overlay -->
+  <div class="panel-backdrop" id="panelBackdrop" aria-hidden="true">
+    <div class="panel-card" id="panelCard" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <button type="button" class="panel-close" id="panelClose" aria-label="Close panel">&times;</button>
+      <div class="panel-eyebrow" id="panelEyebrow">CURE Pharmacy</div>
+      <div id="panelHeader">
+        <h2 class="panel-title" id="panelTitle">Section</h2>
+      </div>
+      <p class="panel-desc" id="panelDesc"></p>
+      <div id="panelBody"></div>
+      <button type="button" class="panel-action panel-action--secondary" id="panelHomeBtn">Return to Home</button>
+    </div>
+  </div>
+
+  <!-- Centered Hero Stage -->
+  <main class="stage" id="heroStage">
+    <div class="hero-sticky-wrap" id="heroStickyWrap">
+      <div class="hero" id="hero">
+        <span class="word-part" aria-hidden="true">CU</span>
+
+        <div class="pill" id="pill" role="img" aria-label="Animated chemical molecules, benzene rings, glowing atoms, and floating formulas">
+          <canvas
+            id="chemCanvas"
+            class="pill-canvas"
+            aria-hidden="true"
+          ></canvas>
+
+          <!-- Grey hairline overlay (fades out as pill opens; canvas stays opacity: 1) -->
+          <div class="pill-hairline" id="pillHairline" aria-hidden="true"></div>
+
+          <!-- Left minimalist laboratory flask line icon -->
+          <span class="pill-icon pill-icon--left" id="iconLeft" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6" />
+              <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3" />
+              <path d="M7.5 15h9" />
+            </svg>
+          </span>
+
+          <!-- Right clickable speaker icon (triggers robotic glitch sound & toggles waves) -->
+          <button
+            type="button"
+            class="pill-icon pill-icon--right speaker-btn"
+            id="iconRight"
+            aria-label="Toggle robotic sound effect"
+            aria-pressed="false"
+            title="Play robotic glitch sound"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H3v6h3l5 4V5z" />
+              <g class="sound-waves">
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </g>
+              <g class="mute-slash">
+                <line x1="16" y1="9" x2="21" y2="15" />
+                <line x1="21" y1="9" x2="16" y2="15" />
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <span class="word-part" aria-hidden="true">RE</span>
+      </div>
+
+      <!-- Bottom Footer Bar (anchored to hero viewport) -->
+      <footer class="footer" id="footer">
+        <p class="footer-copy">Precision-sourced medicines, lab-verified essentials, and licensed pharmacist guidance—delivered swiftly from our clinical counter to your door for trusted everyday care.</p>
+        <div class="footer-bottom-row">
+          <div class="footer-rule-wrap" aria-hidden="true">
+            <div class="footer-rule" id="footerRule"></div>
+          </div>
+          <button type="button" class="cta-btn" id="replayBtn">Explore Care</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Below-the-Fold Scrollable Pharmacy Sections -->
+  <section class="site-sections" id="exploreSection" aria-label="Pharmacy catalog and care services">
+    <div class="section-inner">
+      <!-- Featured Medicines / OTC Essentials -->
+      <div class="section-block" id="catalogSection">
+        <div class="section-eyebrow">Clinical Essentials</div>
+        <h2 class="section-heading">Featured Medicines</h2>
+        <p class="section-sub">Every batch is sourced directly from certified manufacturers and stored under strict temperature control. Filter by category and add to your cart.</p>
+
+        <div class="inline-catalog-head">
+          <div class="filter-pills" id="inlineFilterPills" role="group" aria-label="Filter featured medicines"></div>
+          <span class="cart-badge" id="inlineCartBadge" aria-live="polite">Cart: 0</span>
+        </div>
+
+        <div class="inline-med-grid" id="inlineMedGrid"></div>
+      </div>
+
+      <!-- Lab-Verified Quality & Delivery Features -->
+      <div class="section-block">
+        <div class="section-eyebrow">Why CURE</div>
+        <h2 class="section-heading">Lab-verified quality, human care.</h2>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-num">01 / AUTHENTIC</div>
+            <h3 class="feature-title">Batch-Tracked Sourcing</h3>
+            <p class="feature-desc">100% genuine formulations verified directly through licensed pharmaceutical distributors before reaching our shelves.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">02 / CLINICAL</div>
+            <h3 class="feature-title">Pharmacist Review</h3>
+            <p class="feature-desc">Every prescription order is double-checked for dosage clarity and potential drug interactions by a registered pharmacist.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">03 / SWIFT</div>
+            <h3 class="feature-title">Same-Day Dispatch</h3>
+            <p class="feature-desc">Temperature-safe packaging dispatched rapidly across Kanpur so critical refills and essentials arrive right when needed.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Pharmacist Consultation Booking -->
+      <div class="section-block" id="inlineConsultSection">
+        <div class="consult-card">
+          <div>
+            <div class="section-eyebrow">Private Guidance</div>
+            <h2 class="section-heading">Speak with a pharmacist.</h2>
+            <p class="section-sub">Need help understanding dosage, checking medicine interactions, or planning a monthly refill? Reserve a quick, confidential callback slot.</p>
+          </div>
+          <div id="inlineConsultBody">
+            <form class="panel-form" id="inlineConsultForm" novalidate style="margin-bottom: 0;">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="icName">Full Name</label>
+                  <input type="text" id="icName" name="name" placeholder="e.g. Aarav Sharma" required />
+                </div>
+                <div class="form-field">
+                  <label for="icContact">Phone or Email</label>
+                  <input type="text" id="icContact" name="contact" placeholder="+91 98..." required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="icConcern">Topic</label>
+                  <select id="icConcern" name="concern" required>
+                    <option value="">Select topic</option>
+                    <option value="Dosage & Safety">Dosage &amp; Safety</option>
+                    <option value="Prescription Refill">Prescription Refill</option>
+                    <option value="Vitamins & Immunity">Vitamins &amp; Immunity</option>
+                    <option value="Cold, Flu & Fever">Cold, Flu &amp; Fever</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="icTime">Callback Slot</label>
+                  <select id="icTime" name="time" required>
+                    <option value="">Select slot</option>
+                    <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                    <option value="Afternoon (12 PM – 5 PM)">Afternoon (12 PM – 5 PM)</option>
+                    <option value="Evening (5 PM – 9 PM)">Evening (5 PM – 9 PM)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-error" id="icError" role="alert" style="color: #ffb4ab;">Please complete all fields to book your callback.</div>
+              <button type="submit" class="panel-action">Book Consultation</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Compliance, Licence & Weekly Stock List -->
+      <div class="section-block" id="complianceSection">
+        <div class="section-eyebrow">Regulatory Disclosure</div>
+        <h2 class="section-heading">Licence, Pharmacist &amp; Stock Details</h2>
+        <p class="section-sub">Mandatory pharmacy disclosures kept up to date for patient transparency. Replace the sample values below with your official licence and registration details before publishing.</p>
+
+        <div class="compliance-grid">
+          <!-- 1. Pharmacy & Licence Details -->
+          <div class="compliance-card">
+            <div class="compliance-title">1. Pharmacy &amp; Licence Details</div>
+            <ul class="compliance-meta">
+              <li><span>Firm Name</span><strong>CURE Pharmacy Pvt. Ltd.</strong></li>
+              <li><span>Drug Licence No.</span><strong>UP-KNP-20B/21B-000000</strong></li>
+              <li><span>Licence Holder</span><strong>Holder Name Here</strong></li>
+              <li><span>Premises Address</span><strong>42 Mall Road, Kanpur, UP</strong></li>
+            </ul>
+          </div>
+
+          <!-- 2. Registered Pharmacist Details -->
+          <div class="compliance-card">
+            <div class="compliance-title">2. Registered Pharmacist</div>
+            <div class="pharmacist-row">
+              <img
+                src="https://placehold.co/140x140/e6f4f6/0e3f49?text=Photo"
+                alt="Registered Pharmacist"
+                class="pharmacist-photo"
+                onerror="this.src='https://placehold.co/140x140/e6f4f6/0e3f49?text=RPh'"
+              />
+              <ul class="compliance-meta" style="flex:1;">
+                <li><span>Full Name</span><strong>Pharmacist Name</strong></li>
+                <li><span>Reg. No.</span><strong>UPPC-00000</strong></li>
+                <li><span>Status</span><strong>Active · Full-Time</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5. Counter Display & QR -->
+          <div class="compliance-card">
+            <div class="compliance-title">3. Billing Counter Display</div>
+            <div class="counter-qr-box">
+              <svg class="qr-svg" viewBox="0 0 36 36" fill="#0e2e36" aria-label="Sample QR Code for Billing Counter">
+                <rect x="2" y="2" width="10" height="10" rx="1"/><rect x="4" y="4" width="6" height="6" fill="#fff"/><rect x="5.5" y="5.5" width="3" height="3"/>
+                <rect x="24" y="2" width="10" height="10" rx="1"/><rect x="26" y="4" width="6" height="6" fill="#fff"/><rect x="27.5" y="5.5" width="3" height="3"/>
+                <rect x="2" y="24" width="10" height="10" rx="1"/><rect x="4" y="26" width="6" height="6" fill="#fff"/><rect x="5.5" y="27.5" width="3" height="3"/>
+                <rect x="15" y="4" width="3" height="3"/><rect x="19" y="6" width="3" height="3"/><rect x="15" y="10" width="3" height="6"/>
+                <rect x="4" y="15" width="6" height="3"/><rect x="12" y="18" width="4" height="4"/><rect x="19" y="15" width="5" height="3"/>
+                <rect x="26" y="16" width="6" height="3"/><rect x="16" y="24" width="4" height="4"/><rect x="23" y="22" width="3" height="5"/>
+                <rect x="28" y="25" width="4" height="7"/><rect x="19" y="30" width="6" height="3"/>
+              </svg>
+              <div style="font-size:12.5px;line-height:1.45;color:var(--ink-secondary);">
+                <strong style="color:var(--ink);display:block;margin-bottom:2px;">curepharmacy.in</strong>
+                Display this website URL and QR code at the billing counter so walk-in patients can verify stock &amp; prices.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 & 4. Weekly Medicine Stock List (with Hospital Pharmacy Manufacturer, Brand, Generic, PTR & PTC) -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;margin-bottom:10px;">
+          <div class="compliance-title">4. Weekly Medicine Stock &amp; Pricing List</div>
+          <span class="stock-badge" id="stockUpdatedBadge">Stock Updated: Weekly</span>
+        </div>
+        <div class="stock-table-wrap">
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>Brand Name</th>
+                <th>Generic Name</th>
+                <th>Manufacturer</th>
+                <th>PTR (Purchase)</th>
+                <th>PTC (Patient)</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Clean Site Footer -->
+      <footer class="site-footer">
+        <div>
+          <span class="site-footer-brand">CURE</span> · 42 Mall Road, Kanpur · 8:00 AM – 10:00 PM Daily
+        </div>
+        <div class="site-footer-links">
+          <a href="#top" id="footerTopLink">Back to Top</a>
+          <a href="#catalogSection">Medicines</a>
+          <a href="#inlineConsultSection">Consult</a>
+          <a href="#complianceSection">Compliance</a>
+          <a href="#contact" id="footerContactLink">Contact Us</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const DURATION = 2100; // 2.1s Web Animations timeline
+      const REC_MODE = new URLSearchParams(window.location.search).get("rec") === "1";
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const paperLayer = document.getElementById("paperLayer");
+      const nav = document.getElementById("nav");
+      const heroStage = document.getElementById("heroStage");
+      const heroStickyWrap = document.getElementById("heroStickyWrap");
+      const hero = document.getElementById("hero");
+      const pill = document.getElementById("pill");
+      const pillHairline = document.getElementById("pillHairline");
+      const iconLeft = document.getElementById("iconLeft");
+      const iconRight = document.getElementById("iconRight");
+      const footer = document.getElementById("footer");
+      const footerRule = document.getElementById("footerRule");
+      const replayBtn = document.getElementById("replayBtn");
+      const canvas = document.getElementById("chemCanvas");
+      const ctx = canvas.getContext("2d");
+      const exploreSection = document.getElementById("exploreSection");
+      const inlineFilterPills = document.getElementById("inlineFilterPills");
+      const inlineMedGrid = document.getElementById("inlineMedGrid");
+      const inlineCartBadge = document.getElementById("inlineCartBadge");
+      const inlineConsultForm = document.getElementById("inlineConsultForm");
+      const inlineConsultBody = document.getElementById("inlineConsultBody");
+      const stockUpdatedBadge = document.getElementById("stockUpdatedBadge");
+      const stockTableBody = document.getElementById("stockTableBody");
+      const footerTopLink = document.getElementById("footerTopLink");
+      const footerContactLink = document.getElementById("footerContactLink");
+
+      const navLinks = document.querySelectorAll(".nav a[data-nav]");
+      const socialLinks = document.querySelectorAll(".nav a[data-social]");
+      const panelBackdrop = document.getElementById("panelBackdrop");
+      const panelCard = document.getElementById("panelCard");
+      const panelClose = document.getElementById("panelClose");
+      const panelEyebrow = document.getElementById("panelEyebrow");
+      const panelHeader = document.getElementById("panelHeader");
+      const panelDesc = document.getElementById("panelDesc");
+      const panelBody = document.getElementById("panelBody");
+      const panelHomeBtn = document.getElementById("panelHomeBtn");
+
+      let activeAnimations = [];
+      let isAnimating = false;
+      let hasInitialRevealFinished = false;
+      let lastScrollY = window.scrollY;
+      let scrollRafId = null;
+      let rafId = null;
+      let startTime = 0;
+      let cartCount = 0;
+      let selectedCategory = "All";
+      let audioCtx = null;
+
+      /* ============================================================
+         GOOGLE FORMS CONFIG (Replace with your Form URL & entry IDs)
+         ============================================================ */
+      const GOOGLE_FORM_CONFIG = {
+        actionUrl: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
+        entries: {
+          name: "entry.111111111",
+          contact: "entry.222222222",
+          concern: "entry.333333333",
+          time: "entry.444444444",
+        },
+      };
+
+      function submitToGoogleForm({ name, contact, concern, time }) {
+        if (GOOGLE_FORM_CONFIG.actionUrl.includes("YOUR_FORM_ID")) {
+          return Promise.resolve();
+        }
+        const formData = new FormData();
+        formData.append(GOOGLE_FORM_CONFIG.entries.name, name);
+        formData.append(GOOGLE_FORM_CONFIG.entries.contact, contact);
+        formData.append(GOOGLE_FORM_CONFIG.entries.concern, concern);
+        formData.append(GOOGLE_FORM_CONFIG.entries.time, time);
+
+        return fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+      }
+
+      const isPhone = () => window.innerWidth <= 720;
+
+      /* ============================================================
+         WEB AUDIO API — ROBOTIC GLITCH / PORTAL OPENING SYNTH
+         ============================================================ */
+      function getAudioContext() {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return null;
+        if (!audioCtx) {
+          audioCtx = new AudioCtor();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playRoboticGlitchSound(subtle = false) {
+        if (prefersReducedMotion) return;
+        const ac = getAudioContext();
+        if (!ac) return;
+
+        const now = ac.currentTime;
+        const masterGain = ac.createGain();
+        const peak = subtle ? 0.08 : 0.16;
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(peak, now + 0.015);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        masterGain.connect(ac.destination);
+
+        // 1. Resonant bandpass filter sweep for robotic "opening" feel
+        const filter = ac.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.setValueAtTime(7, now);
+        filter.frequency.setValueAtTime(220, now);
+        filter.frequency.exponentialRampToValueAtTime(2600, now + 0.22);
+        filter.frequency.exponentialRampToValueAtTime(480, now + 0.52);
+        filter.connect(masterGain);
+
+        // 2. Sawtooth carrier with stepped pitch jitter (glitch)
+        const osc1 = ac.createOscillator();
+        osc1.type = "sawtooth";
+        osc1.frequency.setValueAtTime(110, now);
+        osc1.frequency.setValueAtTime(310, now + 0.05);
+        osc1.frequency.setValueAtTime(185, now + 0.10);
+        osc1.frequency.exponentialRampToValueAtTime(720, now + 0.26);
+        osc1.frequency.setValueAtTime(540, now + 0.34);
+        osc1.frequency.exponentialRampToValueAtTime(240, now + 0.52);
+        osc1.connect(filter);
+
+        // 3. Square-wave FM modulator for subtle metallic/digital edge
+        const osc2 = ac.createOscillator();
+        const modGain = ac.createGain();
+        osc2.type = "square";
+        osc2.frequency.setValueAtTime(48, now);
+        osc2.frequency.linearRampToValueAtTime(125, now + 0.3);
+        modGain.gain.setValueAtTime(65, now);
+        modGain.gain.exponentialRampToValueAtTime(5, now + 0.45);
+        osc2.connect(modGain);
+        modGain.connect(osc1.frequency);
+
+        // 4. Short filtered white-noise burst for mechanical glitch transient
+        const bufferSize = Math.floor(ac.sampleRate * 0.12);
+        const noiseBuffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = ac.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const noiseGain = ac.createGain();
+        noiseGain.gain.setValueAtTime(0.32, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        noise.connect(noiseGain);
+        noiseGain.connect(filter);
+
+        osc1.start(now);
+        osc2.start(now);
+        noise.start(now);
+        osc1.stop(now + 0.55);
+        osc2.stop(now + 0.55);
+        noise.stop(now + 0.13);
+      }
+
+      function playSound(type) {
+        if (prefersReducedMotion || iconRight.classList.contains("is-muted")) return;
+        const ac = getAudioContext();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        if (type === "powerDown") {
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          gain.connect(ac.destination);
+          const osc = ac.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "click") {
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.07, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+          gain.connect(ac.destination);
+          const osc = ac.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(1080, now + 0.055);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === "cart") {
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          gain.connect(ac.destination);
+          const osc = ac.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.07);
+          osc.connect(gain);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === "success") {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const t = now + i * 0.07;
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.08, t + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+            gain.connect(ac.destination);
+            const osc = ac.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, t);
+            osc.connect(gain);
+            osc.start(t);
+            osc.stop(t + 0.22);
+          });
+        }
+      }
+
+      /* ============================================================
+         NAVIGATION & INTERACTIVE OVERLAY PANELS
+         ============================================================ */
+      const MEDICINES = [
+        { name: "Paracetamol 500mg", category: "Pain Relief", formula: "C₈H₉NO₂", dosage: "15 tablets", price: "₹35" },
+        { name: "Ibuprofen 400mg", category: "Pain Relief", formula: "C₁₃H₁₈O₂", dosage: "10 tablets", price: "₹48" },
+        { name: "Vitamin C + Zinc", category: "Vitamins", formula: "C₆H₈O₆ + Zn", dosage: "30 chewables", price: "₹185" },
+        { name: "Vitamin D3 60K", category: "Vitamins", formula: "C₂₇H₄₄O", dosage: "4 capsules", price: "₹140" },
+        { name: "Cetirizine 10mg", category: "Cold & Flu", formula: "C₂₁H₂₅ClN₂O₃", dosage: "10 tablets", price: "₹28" },
+        { name: "Menthol Throat Lozenge", category: "Cold & Flu", formula: "C₁₀H₂₀O", dosage: "24 lozenges", price: "₹95" },
+        { name: "Niacinamide Serum 10%", category: "Skincare", formula: "C₆H₆N₂O", dosage: "30 ml", price: "₹399" },
+        { name: "Ceramide Barrier Cream", category: "Skincare", formula: "Lipid complex", dosage: "50 g", price: "₹320" },
+      ];
+
+      // Sample hospital/weekly stock rows (update weekly before going live)
+      const STOCK_LIST_UPDATED = "24 Dec 2026";
+      const HOSPITAL_STOCK_ROWS = [
+        { brand: "Dolo 650", generic: "Paracetamol 650mg", mfg: "Micro Labs", ptr: "₹24.50", ptc: "₹34.00" },
+        { brand: "Brufen 400", generic: "Ibuprofen 400mg", mfg: "Abbott", ptr: "₹34.00", ptc: "₹48.00" },
+        { brand: "Limcee 500", generic: "Vitamin C (Ascorbic Acid)", mfg: "Abbott", ptr: "₹18.00", ptc: "₹25.00" },
+        { brand: "Cetzine 10", generic: "Cetirizine 10mg", mfg: "GSK", ptr: "₹19.50", ptc: "₹28.00" },
+      ];
+
+      function renderComplianceStock() {
+        if (stockUpdatedBadge) {
+          stockUpdatedBadge.textContent = `Last Updated: ${STOCK_LIST_UPDATED} (Weekly)`;
+        }
+        if (stockTableBody) {
+          stockTableBody.innerHTML = HOSPITAL_STOCK_ROWS.map((row) => `
+            <tr>
+              <td><strong>${row.brand}</strong></td>
+              <td>${row.generic}</td>
+              <td>${row.mfg}</td>
+              <td>${row.ptr}</td>
+              <td><strong>${row.ptc}</strong></td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      const CATEGORIES = ["All", "Pain Relief", "Vitamins", "Cold & Flu", "Skincare"];
+
+      const SOCIAL_INFO = {
+        Instagram: {
+          eyebrow: "Social",
+          title: "Instagram",
+          desc: "Daily wellness notes, seasonal immunity tips, and updates from our pharmacy counter.",
+          handle: "@curepharmacy",
+        },
+        Facebook: {
+          eyebrow: "Social",
+          title: "Facebook",
+          desc: "Community health announcements, store hours, and pharmacist Q&A schedules.",
+          handle: "@curepharmacy",
+        },
+      };
+
+      function copyTextToClipboard(text) {
+        return new Promise((resolve) => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+          resolve();
+        });
+      }
+
+      function setActiveNav(activeKey, expandedTarget) {
+        navLinks.forEach((link) => {
+          const isMatch = link.dataset.nav === activeKey;
+          link.classList.toggle("is-active", isMatch);
+          link.setAttribute("aria-selected", String(isMatch));
+          if (isMatch) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+          link.setAttribute("aria-expanded", String(link.dataset.nav === expandedTarget));
+        });
+        socialLinks.forEach((link) => {
+          link.setAttribute("aria-expanded", String(link.dataset.social === expandedTarget));
+        });
+      }
+
+      function closePanel(restoreHome = false) {
+        panelBackdrop.classList.remove("is-open");
+        panelBackdrop.setAttribute("aria-hidden", "true");
+        if (restoreHome) {
+          setActiveNav("home", null);
+        } else {
+          navLinks.forEach((link) => link.setAttribute("aria-expanded", "false"));
+          socialLinks.forEach((link) => link.setAttribute("aria-expanded", "false"));
+        }
+      }
+
+      function updateAllCartBadges() {
+        const modalBadge = document.getElementById("cartBadge");
+        if (modalBadge) modalBadge.textContent = `Cart: ${cartCount}`;
+        if (inlineCartBadge) inlineCartBadge.textContent = `Cart: ${cartCount}`;
+      }
+
+      function renderInlineCatalog() {
+        if (!inlineFilterPills || !inlineMedGrid) return;
+        inlineFilterPills.innerHTML = CATEGORIES.map((cat) =>
+          `<button type="button" class="filter-pill ${cat === selectedCategory ? "is-active" : ""}" data-cat="${cat}" aria-pressed="${cat === selectedCategory}">${cat}</button>`
+        ).join("");
+
+        const filtered = selectedCategory === "All"
+          ? MEDICINES
+          : MEDICINES.filter((m) => m.category === selectedCategory);
+
+        inlineMedGrid.innerHTML = filtered.map((m) => `
+          <div class="inline-med-card">
+            <div>
+              <div class="inline-med-cat">${m.category}</div>
+              <div class="inline-med-name">${m.name}</div>
+              <div class="inline-med-formula">${m.formula} · ${m.dosage}</div>
+            </div>
+            <div class="inline-med-foot">
+              <span class="med-price">${m.price}</span>
+              <button type="button" class="add-cart-btn" data-med="${m.name}">Add to Cart</button>
+            </div>
+          </div>
+        `).join("");
+
+        inlineFilterPills.querySelectorAll(".filter-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedCategory = btn.dataset.cat;
+            renderInlineCatalog();
+          });
+        });
+
+        inlineMedGrid.querySelectorAll(".add-cart-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cartCount += 1;
+            updateAllCartBadges();
+            playSound("cart");
+            btn.classList.add("is-added");
+            btn.textContent = "Added";
+            setTimeout(() => {
+              btn.classList.remove("is-added");
+              btn.textContent = "Add to Cart";
+            }, 800);
+          });
+        });
+
+        setupMobileScrollReveals();
+      }
+
+      function renderMedicinesPanel() {
+        panelCard.classList.remove("panel-card--compact");
+        panelEyebrow.textContent = "OTC & Essentials";
+        panelHeader.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;">
+          <h2 class="panel-title" id="panelTitle" style="margin-bottom:0;">Medicines</h2>
+          <span class="cart-badge" id="cartBadge">Cart: ${cartCount}</span>
+        </div>`;
+        panelDesc.textContent = "Browse our verified pharmacy catalog and add essentials to your cart.";
+
+        const renderList = () => {
+          const filtered = selectedCategory === "All"
+            ? MEDICINES
+            : MEDICINES.filter((m) => m.category === selectedCategory);
+
+          panelBody.innerHTML = `
+            <div class="filter-pills" id="modalFilterPills" style="margin-bottom:14px;">
+              ${CATEGORIES.map((cat) =>
+                `<button type="button" class="filter-pill ${cat === selectedCategory ? "is-active" : ""}" data-cat="${cat}">${cat}</button>`
+              ).join("")}
+            </div>
+            <ul class="panel-list">
+              ${filtered.map((m) => `
+                <li style="align-items:center;">
+                  <div>
+                    <div style="color:var(--ink);font-weight:600;">${m.name}</div>
+                    <div style="font-size:12px;">${m.formula} · ${m.dosage}</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="med-price">${m.price}</span>
+                    <button type="button" class="add-cart-btn" data-med="${m.name}">Add</button>
+                  </div>
+                </li>
+              `).join("")}
+            </ul>
+          `;
+
+          panelBody.querySelectorAll(".filter-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedCategory = btn.dataset.cat;
+              renderInlineCatalog();
+              renderList();
+            });
+          });
+
+          panelBody.querySelectorAll(".add-cart-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              cartCount += 1;
+              updateAllCartBadges();
+              playSound("cart");
+              btn.classList.add("is-added");
+              btn.textContent = "Added";
+              setTimeout(() => {
+                btn.classList.remove("is-added");
+                btn.textContent = "Add";
+              }, 800);
+            });
+          });
+        };
+
+        renderList();
+      }
+
+      function renderConsultPanel() {
+        panelCard.classList.remove("panel-card--compact");
+        panelEyebrow.textContent = "Licensed Pharmacists";
+        panelHeader.innerHTML = `<h2 class="panel-title" id="panelTitle">Consult a Pharmacist</h2>`;
+        panelDesc.textContent = "Book a quick, confidential session for dosage guidance, interaction checks, or everyday care.";
+
+        panelBody.innerHTML = `
+          <form class="panel-form" id="consultForm" novalidate>
+            <div class="form-field">
+              <label for="consultName">Full Name</label>
+              <input type="text" id="consultName" name="name" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-field">
+              <label for="consultContact">Phone or Email</label>
+              <input type="text" id="consultContact" name="contact" placeholder="you@example.com or +91 98..." required />
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="consultConcern">Concern</label>
+                <select id="consultConcern" name="concern" required>
+                  <option value="">Select topic</option>
+                  <option value="Dosage & Safety">Dosage &amp; Safety</option>
+                  <option value="Prescription Refill">Prescription Refill</option>
+                  <option value="Vitamins & Immunity">Vitamins &amp; Immunity</option>
+                  <option value="Cold, Flu & Fever">Cold, Flu &amp; Fever</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="consultTime">Preferred Time</label>
+                <select id="consultTime" name="time" required>
+                  <option value="">Select slot</option>
+                  <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                  <option value="Afternoon (12 PM – 5 PM)">Afternoon (12 PM – 5 PM)</option>
+                  <option value="Evening (5 PM – 9 PM)">Evening (5 PM – 9 PM)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-error" id="consultError" role="alert">Please fill in all fields before booking.</div>
+            <button type="submit" class="panel-action">Confirm Consultation</button>
+          </form>
+        `;
+
+        const form = document.getElementById("consultForm");
+        const errorEl = document.getElementById("consultError");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const contact = form.contact.value.trim();
+          const concern = form.concern.value;
+          const time = form.time.value;
+
+          if (!name || !contact || !concern || !time) {
+            errorEl.classList.add("is-visible");
+            return;
+          }
+          errorEl.classList.remove("is-visible");
+
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Submitting...";
+          }
+
+          submitToGoogleForm({ name, contact, concern, time }).finally(() => {
+            playSound("success");
+            panelBody.innerHTML = `
+              <div class="confirmation-box" role="status">
+                <strong>Consultation Booked</strong>
+                Thank you, ${name}. A licensed CURE pharmacist will reach you at ${contact} regarding <em>${concern}</em> during ${time}.
+              </div>
+            `;
+          });
+        });
+      }
+
+      function renderContactPanel() {
+        panelCard.classList.remove("panel-card--compact");
+        panelEyebrow.textContent = "Reach CURE";
+        panelHeader.innerHTML = `<h2 class="panel-title" id="panelTitle">Contact Us</h2>`;
+        panelDesc.textContent = "Visit our pharmacy counter, call for urgent refills, or send our care desk a quick message.";
+
+        panelBody.innerHTML = `
+          <ul class="panel-list">
+            <li>Address<span>42 Mall Road, Kanpur</span></li>
+            <li>Hours<span>8:00 AM – 10:00 PM Daily</span></li>
+            <li>Phone<span>+91 (0512) 555-0194</span></li>
+            <li>Email<span>hello@curepharmacy.local</span></li>
+          </ul>
+          <form class="panel-form" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="contactEmail">Your Email or Phone</label>
+              <input type="text" id="contactEmail" name="sender" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="contactMsg">Quick Message</label>
+              <textarea id="contactMsg" name="message" placeholder="Ask about stock, refills, or delivery..." required></textarea>
+            </div>
+            <div class="form-error" id="contactError" role="alert">Please enter both your contact detail and message.</div>
+            <button type="submit" class="panel-action">Send Message</button>
+          </form>
+        `;
+
+        const form = document.getElementById("contactForm");
+        const errorEl = document.getElementById("contactError");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const sender = form.sender.value.trim();
+          const message = form.message.value.trim();
+
+          if (!sender || !message) {
+            errorEl.classList.add("is-visible");
+            return;
+          }
+          errorEl.classList.remove("is-visible");
+          playSound("success");
+
+          panelBody.innerHTML = `
+            <div class="confirmation-box" role="status">
+              <strong>Message Sent</strong>
+              Thanks for reaching out. Our care desk has received your note and will reply to ${sender} shortly.
+            </div>
+          `;
+        });
+      }
+
+      function openSocialPanel(platform) {
+        const info = SOCIAL_INFO[platform];
+        if (!info) return;
+        panelCard.classList.add("panel-card--compact");
+        panelEyebrow.textContent = info.eyebrow;
+        panelHeader.innerHTML = `<h2 class="panel-title" id="panelTitle">${info.title}</h2>`;
+        panelDesc.textContent = info.desc;
+        panelBody.innerHTML = `
+          <div class="social-handle-box">
+            <span>${info.handle}</span>
+            <button type="button" class="copy-btn" id="copyHandleBtn">Copy Handle</button>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById("copyHandleBtn");
+        copyBtn.addEventListener("click", () => {
+          copyTextToClipboard(info.handle).then(() => {
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy Handle";
+            }, 1400);
+          });
+        });
+
+        setActiveNav("home", platform);
+        panelBackdrop.classList.add("is-open");
+        panelBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      function openPanel(key) {
+        if (key === "medicines") renderMedicinesPanel();
+        else if (key === "consult") renderConsultPanel();
+        else if (key === "contact") renderContactPanel();
+        else return;
+
+        playSound("click");
+        setActiveNav(key, key);
+        panelBackdrop.classList.add("is-open");
+        panelBackdrop.setAttribute("aria-hidden", "false");
+      }
+
+      function triggerHomeReveal() {
+        const wasOpen = panelBackdrop.classList.contains("is-open");
+        closePanel(true);
+        if (window.scrollY > 20) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (prefersReducedMotion || isAnimating) return;
+        if (!iconRight.classList.contains("is-muted")) {
+          playRoboticGlitchSound(true);
+        }
+        if (wasOpen) {
+          playTimeline("normal");
+        } else {
+          playTimeline("reverse", function () {
+            requestAnimationFrame(function () {
+              playTimeline("normal");
+            });
+          });
+        }
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const key = link.dataset.nav;
+          if (key === "home") {
+            triggerHomeReveal();
+          } else {
+            openPanel(key);
+          }
+        });
+      });
+
+      socialLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          openSocialPanel(link.dataset.social);
+        });
+      });
+
+      panelClose.addEventListener("click", () => closePanel(true));
+      panelHomeBtn.addEventListener("click", triggerHomeReveal);
+      panelBackdrop.addEventListener("click", function (e) {
+        if (e.target === panelBackdrop) closePanel(true);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && panelBackdrop.classList.contains("is-open")) {
+          closePanel(true);
+        }
+      });
+
+      /* ============================================================
+         CHEMICAL & MOLECULAR 60FPS CANVAS ANIMATION
+         ============================================================ */
+      const hexRings = [
+        { x: 0.16, y: 0.34, r: 42, speed: 0.12, phase: 0.4, rot: 0.2 },
+        { x: 0.48, y: 0.62, r: 54, speed: -0.09, phase: 1.7, rot: 0.9 },
+        { x: 0.80, y: 0.32, r: 38, speed: 0.14, phase: 3.1, rot: 0.5 },
+        { x: 0.33, y: 0.78, r: 30, speed: -0.11, phase: 4.5, rot: 1.2 },
+        { x: 0.68, y: 0.76, r: 34, speed: 0.10, phase: 2.3, rot: 0.1 },
+      ];
+
+      const atoms = [
+        { x: 0.18, y: 0.42, r: 4.5, phase: 0.0, color: "#9cf6f0" },
+        { x: 0.28, y: 0.26, r: 3.5, phase: 1.1, color: "#d6faf8" },
+        { x: 0.38, y: 0.54, r: 5.0, phase: 2.2, color: "#6ee0e8" },
+        { x: 0.49, y: 0.30, r: 3.8, phase: 3.3, color: "#e3fcfb" },
+        { x: 0.58, y: 0.66, r: 4.4, phase: 4.1, color: "#8eeef2" },
+        { x: 0.69, y: 0.38, r: 5.2, phase: 5.0, color: "#b6f8f5" },
+        { x: 0.81, y: 0.58, r: 3.6, phase: 1.8, color: "#7be0e8" },
+        { x: 0.24, y: 0.70, r: 3.2, phase: 2.7, color: "#d6faf8" },
+        { x: 0.55, y: 0.22, r: 3.0, phase: 0.8, color: "#8eeef2" },
+        { x: 0.75, y: 0.24, r: 3.4, phase: 3.9, color: "#e3fcfb" },
+        { x: 0.44, y: 0.74, r: 3.6, phase: 4.8, color: "#9cf6f0" },
+      ];
+
+      const bubbles = Array.from({ length: 22 }, (_, i) => ({
+        x: ((i * 37) % 100) / 100,
+        y: ((i * 53) % 100) / 100,
+        r: 1.4 + (i % 4) * 0.9,
+        speed: 0.04 + (i % 5) * 0.014,
+        wobble: i * 0.9,
+        alpha: 0.16 + (i % 3) * 0.1,
+      }));
+
+      const formulas = [
+        { text: "H₂O", x: 0.22, y: 0.28, size: 12, speed: 0.32, phase: 0.2 },
+        { text: "C₈H₉NO₂", x: 0.50, y: 0.44, size: 11.5, speed: 0.26, phase: 1.9 },
+        { text: "C₉H₈O₄", x: 0.76, y: 0.48, size: 11, speed: 0.30, phase: 3.4 },
+        { text: "O₂", x: 0.36, y: 0.68, size: 12.5, speed: 0.36, phase: 4.7 },
+        { text: "C₆H₁₂O₆", x: 0.65, y: 0.26, size: 11, speed: 0.24, phase: 2.5 },
+      ];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const isMobileViewport = window.innerWidth <= 768;
+        const dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.5 : 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+      }
+
+      function triggerMobileSpeakerPulse() {
+        if (window.innerWidth > 768 || prefersReducedMotion) return;
+        iconRight.classList.remove("is-ringing");
+        void iconRight.offsetWidth;
+        iconRight.classList.add("is-ringing");
+      }
+
+      // Toggle speaker icon sound waves & trigger robotic glitch opening sound
+      iconRight.addEventListener("click", function () {
+        const isNowMuted = iconRight.classList.toggle("is-muted");
+        iconRight.setAttribute("aria-pressed", String(isNowMuted));
+        triggerMobileSpeakerPulse();
+        if (!isNowMuted) {
+          playRoboticGlitchSound(false);
+        } else {
+          playSound("powerDown");
+        }
+      });
+
+      /* ============================================================
+         MOBILE-ONLY STAGGERED INTERSECTION OBSERVER REVEALS
+         ============================================================ */
+      let mobileObserver = null;
+
+      function setupMobileScrollReveals() {
+        const targets = document.querySelectorAll(
+          ".footer-copy, .cta-btn, .inline-med-card, .feature-card, .consult-card"
+        );
+
+        if (window.innerWidth > 768 || prefersReducedMotion || !("IntersectionObserver" in window)) {
+          targets.forEach((el) => {
+            el.classList.remove("mobile-reveal", "is-visible");
+            el.style.removeProperty("--mobile-delay");
+          });
+          if (mobileObserver) {
+            mobileObserver.disconnect();
+            mobileObserver = null;
+          }
+          return;
+        }
+
+        if (!mobileObserver) {
+          mobileObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  mobileObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+          );
+        }
+
+        targets.forEach((el, index) => {
+          if (el.dataset.mobileObserved === "1" && el.classList.contains("is-visible")) return;
+          const staggerMs = Math.min(index % 4, 3) * 75;
+          el.style.setProperty("--mobile-delay", `${staggerMs}ms`);
+          el.classList.add("mobile-reveal");
+          mobileObserver.observe(el);
+          el.dataset.mobileObserved = "1";
+        });
+      }
+
+      /* ============================================================
+         SCROLL-DRIVEN HERO COLLAPSE / REOPEN
+         ============================================================ */
+      function applyScrollHeroProgress() {
+        if (prefersReducedMotion || !hasInitialRevealFinished || isAnimating) return;
+        const stageH = heroStage.offsetHeight || window.innerHeight || 1;
+        const raw = window.scrollY / (stageH * 0.72);
+        const p = Math.max(0, Math.min(1, raw)); // 0 = top open, 1 = scrolled closed
+        const m = getMetrics();
+
+        // Ease curve for crisp mechanical closing feel
+        const eased = p < 0.5
+          ? 2 * p * p
+          : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+        if (m.phone) {
+          const curH = m.finalH * (1 - eased) + 1.5 * eased;
+          const clipSide = eased > 0.78 ? ((eased - 0.78) / 0.22) * 50 : 0;
+          pill.style.width = m.finalW + "px";
+          pill.style.height = curH + "px";
+          pill.style.clipPath = `inset(0 ${clipSide}%)`;
+          hero.style.gap = `${0.1 - 0.07 * eased}em`;
+        } else {
+          const minW = 0.012 * m.fs;
+          const curW = m.finalW * (1 - eased) + minW * eased;
+          const clipTop = eased > 0.78 ? ((eased - 0.78) / 0.22) * 50 : 0;
+          pill.style.width = curW + "px";
+          pill.style.height = "1.81em";
+          pill.style.clipPath = `inset(${clipTop}% 0)`;
+          hero.style.gap = `${0.085 - 0.059 * eased}em`;
+        }
+
+        const iconAlpha = Math.max(0, (1 - eased * 3.5) * 0.85);
+        iconLeft.style.opacity = String(iconAlpha);
+        iconRight.style.opacity = String(iconAlpha);
+        pillHairline.style.opacity = String(eased > 0.65 ? (eased - 0.65) / 0.35 : 0);
+        heroStickyWrap.style.opacity = String(Math.max(0, 1 - eased * 0.92));
+        heroStickyWrap.style.transform = `translateY(${-eased * 28}px)`;
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (scrollRafId) return;
+          scrollRafId = requestAnimationFrame(function () {
+            scrollRafId = null;
+            applyScrollHeroProgress();
+
+            if (!hasInitialRevealFinished || isAnimating) {
+              lastScrollY = window.scrollY;
+              return;
+            }
+            const currentY = window.scrollY;
+            if (currentY <= 24) {
+              nav.classList.remove("is-hidden");
+              nav.style.transform = "translateY(0)";
+            } else if (currentY > lastScrollY + 4) {
+              nav.classList.add("is-hidden");
+              nav.style.transform = "translateY(-140%)";
+            } else if (currentY < lastScrollY - 4) {
+              nav.classList.remove("is-hidden");
+              nav.style.transform = "translateY(0)";
+            }
+            lastScrollY = currentY;
+          });
+        },
+        { passive: true }
+      );
+
+      function drawHexRing(cx, cy, radius, rotation, alpha, dpr) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rotation);
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(180, 240, 244, ${alpha})`;
+        ctx.lineWidth = Math.max(1.2, 1.8 * dpr);
+        ctx.stroke();
+
+        // Inner aromatic double-bond lines
+        const innerR = radius * 0.72;
+        for (let i = 0; i < 6; i += 2) {
+          const a1 = (Math.PI / 3) * i + 0.12;
+          const a2 = (Math.PI / 3) * (i + 1) - 0.12;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a1) * innerR, Math.sin(a1) * innerR);
+          ctx.lineTo(Math.cos(a2) * innerR, Math.sin(a2) * innerR);
+          ctx.strokeStyle = `rgba(142, 238, 242, ${alpha * 0.85})`;
+          ctx.lineWidth = Math.max(1, 1.2 * dpr);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderChemScene(tSec) {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const minDim = Math.min(w, h);
+
+        // 1. Clinical deep teal to slate blue gradient
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, "#0a262e");
+        bg.addColorStop(0.55, "#113d47");
+        bg.addColorStop(1, "#164e5a");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const glow = ctx.createRadialGradient(
+          w * (0.5 + Math.sin(tSec * 0.25) * 0.08),
+          h * 0.45,
+          minDim * 0.08,
+          w * 0.5,
+          h * 0.5,
+          w * 0.55
+        );
+        glow.addColorStop(0, "rgba(110, 224, 232, 0.22)");
+        glow.addColorStop(1, "rgba(10, 38, 46, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Drifting translucent hexagonal benzene rings
+        hexRings.forEach((ring) => {
+          const rx = w * (ring.x + Math.sin(tSec * 0.35 + ring.phase) * 0.025);
+          const ry = h * (ring.y + Math.cos(tSec * 0.28 + ring.phase) * 0.04);
+          const rad = ring.r * dpr * (minDim / 260);
+          drawHexRing(rx, ry, rad, ring.rot + tSec * ring.speed, 0.24, dpr);
+        });
+
+        // 3. Rising effervescent micro-bubbles
+        bubbles.forEach((b) => {
+          const by = ((b.y - tSec * b.speed) % 1 + 1) % 1;
+          const bx = b.x + Math.sin(tSec * 1.1 + b.wobble) * 0.014;
+          ctx.beginPath();
+          ctx.arc(bx * w, by * h, b.r * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(215, 250, 248, ${b.alpha})`;
+          ctx.fill();
+        });
+
+        // 4. Compute floating atom positions
+        const pts = atoms.map((a) => ({
+          x: w * (a.x + Math.sin(tSec * 0.55 + a.phase) * 0.032),
+          y: h * (a.y + Math.cos(tSec * 0.48 + a.phase * 1.2) * 0.055),
+          r: a.r * dpr * (minDim / 260),
+          color: a.color,
+        }));
+
+        // 5. Dynamic molecular bonds connecting nearby atoms
+        const maxDist = minDim * 0.92;
+        for (let i = 0; i < pts.length; i++) {
+          for (let j = i + 1; j < pts.length; j++) {
+            const dx = pts[i].x - pts[j].x;
+            const dy = pts[i].y - pts[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.48;
+              ctx.beginPath();
+              ctx.moveTo(pts[i].x, pts[i].y);
+              ctx.lineTo(pts[j].x, pts[j].y);
+              ctx.strokeStyle = `rgba(210, 246, 248, ${alpha})`;
+              ctx.lineWidth = Math.max(1, 1.35 * dpr);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 6. Glowing atom spheres
+        pts.forEach((p) => {
+          const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.1);
+          halo.addColorStop(0, p.color);
+          halo.addColorStop(0.32, "rgba(123, 224, 232, 0.35)");
+          halo.addColorStop(1, "rgba(123, 224, 232, 0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(2, p.r), 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+
+        // 7. Gentle floating chemical formula labels
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        formulas.forEach((f) => {
+          const fx = w * (f.x + Math.sin(tSec * f.speed + f.phase) * 0.018);
+          const fy = h * (f.y + Math.cos(tSec * f.speed * 0.8 + f.phase) * 0.032);
+          const fontSize = Math.max(10 * dpr, f.size * dpr * (minDim / 260));
+          ctx.font = `600 ${fontSize}px "Inter", -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = "rgba(235, 252, 252, 0.56)";
+          ctx.fillText(f.text, fx, fy);
+        });
+        ctx.restore();
+      }
+
+      function animateChemCanvas(now) {
+        const elapsedSec = (now - startTime) / 1000;
+        renderChemScene(elapsedSec);
+        rafId = requestAnimationFrame(animateChemCanvas);
+      }
+
+      // Expose deterministic recording hook for frame-by-frame capture
+      window.__recVideo = function (t) {
+        const ts = typeof t === "number" && isFinite(t) ? t : 0;
+        resizeCanvas();
+        renderChemScene(ts);
+        return (ts % 4.25) + 1 / 120;
+      };
+
+      // Helper to compute final pill dimensions for current viewport
+      function getMetrics() {
+        const phone = isPhone();
+        if (phone) {
+          const finalW = Math.min(340, Math.max(120, window.innerWidth - 40));
+          const finalH = Math.min(window.innerHeight * 0.22, finalW / 1.95);
+          return { phone: true, finalW, finalH };
+        }
+        const fs = Math.min(window.innerHeight * 0.196, window.innerWidth * 0.132);
+        return {
+          phone: false,
+          fs,
+          finalW: 3.62 * fs,
+          finalH: 1.81 * fs,
+        };
+      }
+
+      // Cancel all running Web Animations
+      function cancelAnimations() {
+        activeAnimations.forEach((anim) => {
+          try {
+            anim.cancel();
+          } catch (_) {}
+        });
+        activeAnimations = [];
+      }
+
+      // Apply the resting final open state cleanly (used on resize & reduced motion)
+      function applyFinalState() {
+        const m = getMetrics();
+        if (m.phone) {
+          pill.style.width = m.finalW + "px";
+          pill.style.height = m.finalH + "px";
+          pill.style.clipPath = "inset(0 0)";
+          hero.style.gap = "0.1em";
+          canvas.style.width = m.finalW + "px";
+          canvas.style.minWidth = m.finalW + "px";
+          canvas.style.height = m.finalH + "px";
+        } else {
+          pill.style.width = m.finalW + "px";
+          pill.style.height = "1.81em";
+          pill.style.clipPath = "inset(0% 0)";
+          hero.style.gap = "0.085em";
+          canvas.style.width = "4.2em";
+          canvas.style.minWidth = "4.2em";
+          canvas.style.height = "100%";
+        }
+
+        pillHairline.style.opacity = "0";
+        paperLayer.style.opacity = "1";
+        nav.style.transform = "translateY(0)";
+        footer.style.transform = "translateY(0)";
+        footerRule.style.transform = "scaleX(1)";
+        iconLeft.style.opacity = "0.85";
+        iconRight.style.opacity = "0.85";
+        resizeCanvas();
+        if (prefersReducedMotion) renderChemScene(0);
+      }
+
+      // Build and play the 2.1s reveal timeline (direction: 'normal' | 'reverse')
+      function playTimeline(direction = "normal", onComplete) {
+        cancelAnimations();
+        const m = getMetrics();
+        const opts = {
+          duration: DURATION,
+          fill: "forwards",
+          direction,
+        };
+
+        // 1. Pill geometry + clip-path
+        let pillKeyframes;
+        if (m.phone) {
+          pill.style.width = m.finalW + "px";
+          canvas.style.width = m.finalW + "px";
+          canvas.style.minWidth = m.finalW + "px";
+          canvas.style.height = m.finalH + "px";
+
+          pillKeyframes = [
+            { offset: 0, height: "1.5px", clipPath: "inset(0 50%)" },
+            {
+              offset: 0.14,
+              height: "1.5px",
+              clipPath: "inset(0 0)",
+              easing: "cubic-bezier(.5,0,.3,1)",
+            },
+            {
+              offset: 0.3,
+              height: m.finalH * 0.1 + "px",
+              clipPath: "inset(0 0)",
+              easing: "cubic-bezier(.45,0,.3,1)",
+            },
+            {
+              offset: 0.58,
+              height: m.finalH * 0.55 + "px",
+              clipPath: "inset(0 0)",
+              easing: "cubic-bezier(.4,0,.2,1)",
+            },
+            { offset: 1, height: m.finalH + "px", clipPath: "inset(0 0)" },
+          ];
+        } else {
+          pill.style.height = "1.81em";
+          canvas.style.width = "4.2em";
+          canvas.style.minWidth = "4.2em";
+          canvas.style.height = "100%";
+
+          pillKeyframes = [
+            { offset: 0, width: 0.012 * m.fs + "px", clipPath: "inset(50% 0)" },
+            {
+              offset: 0.14,
+              width: 0.012 * m.fs + "px",
+              clipPath: "inset(0% 0)",
+              easing: "cubic-bezier(.5,0,.3,1)",
+            },
+            {
+              offset: 0.3,
+              width: 0.16 * m.fs + "px",
+              clipPath: "inset(0% 0)",
+              easing: "cubic-bezier(.45,0,.3,1)",
+            },
+            {
+              offset: 0.58,
+              width: 1.81 * m.fs + "px",
+              clipPath: "inset(0% 0)",
+              easing: "cubic-bezier(.4,0,.2,1)",
+            },
+            {
+              offset: 1,
+              width: 3.62 * m.fs + "px",
+              clipPath: "inset(0% 0)",
+            },
+          ];
+        }
+
+        // 2. Hairline overlay (never fades the canvas)
+        const hairlineKeyframes = [
+          { offset: 0, opacity: 1 },
+          { offset: 0.14, opacity: 1, easing: "ease-out" },
+          { offset: 0.3, opacity: 0 },
+          { offset: 1, opacity: 0 },
+        ];
+
+        // 3. Hero gap pushing CU and RE outward
+        const gapKeyframes = m.phone
+          ? [
+              { offset: 0, gap: "0.03em" },
+              { offset: 0.14, gap: "0.03em", easing: "cubic-bezier(.4,0,.2,1)" },
+              { offset: 1, gap: "0.1em" },
+            ]
+          : [
+              { offset: 0, gap: "0.026em" },
+              { offset: 0.14, gap: "0.026em", easing: "cubic-bezier(.45,0,.3,1)" },
+              { offset: 0.58, gap: "0.05em", easing: "cubic-bezier(.4,0,.2,1)" },
+              { offset: 1, gap: "0.085em" },
+            ];
+
+        // 4. Paper background + white S-curve lines (45% -> 78%)
+        const paperKeyframes = [
+          { offset: 0, opacity: 0 },
+          { offset: 0.45, opacity: 0, easing: "ease-out" },
+          { offset: 0.78, opacity: 1 },
+          { offset: 1, opacity: 1 },
+        ];
+
+        // 5. Nav slides down from -140% (50% -> 86%)
+        const navKeyframes = [
+          { offset: 0, transform: "translateY(-140%)" },
+          {
+            offset: 0.5,
+            transform: "translateY(-140%)",
+            easing: "cubic-bezier(.2,.8,.2,1)",
+          },
+          { offset: 0.86, transform: "translateY(0)" },
+          { offset: 1, transform: "translateY(0)" },
+        ];
+
+        // 6. Footer rises from +160% (52% -> 90%)
+        const footerKeyframes = [
+          { offset: 0, transform: "translateY(160%)" },
+          {
+            offset: 0.52,
+            transform: "translateY(160%)",
+            easing: "cubic-bezier(.2,.8,.2,1)",
+          },
+          { offset: 0.9, transform: "translateY(0)" },
+          { offset: 1, transform: "translateY(0)" },
+        ];
+
+        // 7. Rule draws from centre (40% -> 95%)
+        const ruleKeyframes = [
+          { offset: 0, transform: "scaleX(0)" },
+          {
+            offset: 0.4,
+            transform: "scaleX(0)",
+            easing: "cubic-bezier(.2,.8,.2,1)",
+          },
+          { offset: 0.95, transform: "scaleX(1)" },
+          { offset: 1, transform: "scaleX(1)" },
+        ];
+
+        // 8. Pill icons fade in (80% -> 100%)
+        const iconKeyframes = [
+          { offset: 0, opacity: 0 },
+          { offset: 0.8, opacity: 0, easing: "ease-out" },
+          { offset: 1, opacity: 0.85 },
+        ];
+
+        const aPill = pill.animate(pillKeyframes, opts);
+        const aHairline = pillHairline.animate(hairlineKeyframes, opts);
+        const aHero = hero.animate(gapKeyframes, opts);
+        const aPaper = paperLayer.animate(paperKeyframes, opts);
+        const aNav = nav.animate(navKeyframes, opts);
+        const aFooter = footer.animate(footerKeyframes, opts);
+        const aRule = footerRule.animate(ruleKeyframes, opts);
+        const aIconL = iconLeft.animate(iconKeyframes, opts);
+        const aIconR = iconRight.animate(iconKeyframes, opts);
+
+        activeAnimations = [
+          aPill,
+          aHairline,
+          aHero,
+          aPaper,
+          aNav,
+          aFooter,
+          aRule,
+          aIconL,
+          aIconR,
+        ];
+
+        isAnimating = true;
+        aPill.onfinish = function () {
+          isAnimating = false;
+          if (direction === "normal") {
+            hasInitialRevealFinished = true;
+            cancelAnimations();
+            applyFinalState();
+            applyScrollHeroProgress();
+          }
+          if (typeof onComplete === "function") onComplete();
+        };
+      }
+
+      // Explore Care: smoothly scroll down to the pharmacy catalog & care sections
+      replayBtn.addEventListener("click", function () {
+        playSound("click");
+        if (exploreSection) {
+          exploreSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      // Inline Consultation form submission
+      if (inlineConsultForm && inlineConsultBody) {
+        inlineConsultForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const icError = document.getElementById("icError");
+          const name = inlineConsultForm.name.value.trim();
+          const contact = inlineConsultForm.contact.value.trim();
+          const concern = inlineConsultForm.concern.value;
+          const time = inlineConsultForm.time.value;
+
+          if (!name || !contact || !concern || !time) {
+            if (icError) icError.classList.add("is-visible");
+            return;
+          }
+          if (icError) icError.classList.remove("is-visible");
+
+          const btn = inlineConsultForm.querySelector('button[type="submit"]');
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Submitting...";
+          }
+
+          submitToGoogleForm({ name, contact, concern, time }).finally(() => {
+            playSound("success");
+            inlineConsultBody.innerHTML = `
+              <div class="confirmation-box" role="status" style="color:#ffffff;">
+                <strong style="display:block;margin-bottom:4px;color:#7be0e8;">Consultation Booked</strong>
+                Thank you, ${name}. A licensed CURE pharmacist will reach you at ${contact} regarding <em>${concern}</em> during ${time}.
+              </div>
+            `;
+          });
+        });
+      }
+
+      if (footerTopLink) {
+        footerTopLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      if (footerContactLink) {
+        footerContactLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          openPanel("contact");
+        });
+      }
+
+      // Resize: finish any running animation cleanly & reset pill dimensions
+      window.addEventListener("resize", function () {
+        cancelAnimations();
+        isAnimating = false;
+        applyFinalState();
+        applyScrollHeroProgress();
+        setupMobileScrollReveals();
+      });
+
+      // Boot sequence
+      function start() {
+        resizeCanvas();
+        renderInlineCatalog();
+        renderComplianceStock();
+        setupMobileScrollReveals();
+
+        if (prefersReducedMotion) {
+          applyFinalState();
+          renderChemScene(0);
+          return;
+        }
+
+        startTime = performance.now();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(animateChemCanvas);
+
+        playTimeline("normal");
+
+        // Recording mode (?rec=1): trigger reverse collapse at 4.9s
+        if (REC_MODE) {
+          setTimeout(function () {
+            playTimeline("reverse");
+          }, 4900);
+        }
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(start);
+      } else {
+        window.addEventListener("load", start, { once: true });
+      }
+    })();
+  </script>
+</body>
+</html>
